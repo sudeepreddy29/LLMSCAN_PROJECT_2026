@@ -1,0 +1,1080 @@
+SE LAB EXAM — COMPLETE PROCEDURE
+MAVEN → GIT/GITHUB → DOCKER
+
+============================================================
+PART 0 — BEFORE STARTING
+============================================================
+
+Make sure these are available:
+1. Eclipse
+2. JDK
+3. Git / Git Bash
+4. Maven
+5. Docker Desktop
+6. GitHub account
+7. Docker Hub account
+
+============================================================
+PART 1 — MAVEN JAVA APPLICATION DEVELOPMENT
+============================================================
+
+STEP 1 — OPEN ECLIPSE
+
+Windows:
+Start → Eclipse
+
+If Eclipse asks for a workspace, select your workspace, for example:
+C:\Users\<your-name>\eclipse-workspace
+
+Click Launch.
+
+------------------------------------------------------------
+STEP 2 — CLONE / IMPORT THE GITHUB PROJECT
+------------------------------------------------------------
+
+In Eclipse:
+
+File
+  → Import
+  → Git
+  → Projects from Git (with smart import)
+  → Next
+Select:
+Clone URI
+
+Click Next.
+
+------------------------------------------------------------
+STEP 3 — ENTER GITHUB URL
+------------------------------------------------------------
+
+Your examiner will give the repository URL.
+
+Example:
+https://github.com/username/repository.git
+
+Paste it into URI.
+
+Click Next.
+
+------------------------------------------------------------
+STEP 4 — SELECT BRANCH
+------------------------------------------------------------
+
+Usually select:
+main
+
+or:
+master
+
+Click Next.
+
+------------------------------------------------------------
+STEP 5 — SELECT LOCAL DIRECTORY
+------------------------------------------------------------
+
+Choose your Eclipse workspace, for example:
+
+C:\Users\<your-name>\eclipse-workspace
+
+Click Finish.
+
+The project should appear in Project Explorer.
+Example:
+
+Project Explorer
+  ▼ LMSWEBP
+      src
+      target
+      pom.xml
+      ...
+
+============================================================
+STEP 6 — CHECK pom.xml
+============================================================
+
+In Project Explorer:
+
+Your Project
+  → pom.xml
+
+Double-click pom.xml.
+
+Check for errors in:
+- dependencies
+- versions
+- JUnit
+- test
+- build
+- finalName
+
+Also check the Problems tab for errors.
+
+If the question gives an incorrect pom.xml, correct only the required part.
+
+============================================================
+STEP 7 — UPDATE MAVEN
+============================================================
+
+Right-click your project:
+
+Maven
+  → Update Project
+
+Select your project.
+
+Click OK.
+
+Wait for Maven to resolve/download dependencies.
+
+============================================================
+STEP 8 — BUILD THE MAVEN PROJECT
+============================================================
+
+Right-click the project:
+
+Run As
+  → Maven build...
+
+In Goals enter:
+
+clean package
+
+Click Run.
+
+Check the Eclipse Console.
+
+Successful result:
+
+BUILD SUCCESS
+
+If BUILD FAILURE appears, read the error in the console and fix it before continuing.
+
+============================================================
+STEP 9 — CHECK target FOLDER
+============================================================
+
+In Project Explorer:
+
+Project
+  → target
+
+Look for the generated artifact:
+
+project-name.war
+
+or:
+
+project-name.jar
+
+Important flow:
+
+pom.xml
+   ↓
+Maven build
+   ↓
+target/
+   ↓
+WAR/JAR
+
+============================================================
+PART 2 — GIT AND GITHUB
+============================================================
+
+STEP 10 — OPEN GIT BASH AT THE PROJECT LOCATION
+============================================================
+
+In Eclipse:
+
+Right-click your Maven project
+  → Show In
+  → Local Terminal
+  → Git Bash / Terminal
+
+The terminal must open in your Maven project directory.
+
+Check location:
+
+pwd
+
+Check files:
+
+ls
+
+You should see files such as:
+
+pom.xml
+src
+target
+
+============================================================
+STEP 11 — INITIALIZE GIT
+============================================================
+
+Run:
+
+git init
+
+============================================================
+STEP 12 — SET GIT USERNAME
+============================================================
+
+Run:
+
+git config --global user.name "Your Name"
+
+Example:
+
+git config --global user.name "Sudeep"
+============================================================
+STEP 13 — SET GIT EMAIL
+============================================================
+
+Run:
+
+git config --global user.email "your@email.com"
+
+Verify:
+
+git config --global user.name
+
+git config --global user.email
+
+============================================================
+STEP 14 — ADD FILES
+============================================================
+
+Run:
+
+git add .
+
+The dot means all files in the current project are added.
+
+============================================================
+STEP 15 — COMMIT
+============================================================
+
+Run:
+
+git commit -m "first commit"
+
+============================================================
+STEP 16 — CREATE GITHUB REPOSITORY
+============================================================
+
+Open GitHub in the browser.
+
+Create a new repository.
+
+Example:
+LMSWEBP
+
+Create the repository.
+
+============================================================
+STEP 17 — CHANGE BRANCH TO main
+============================================================
+
+Run:
+
+git branch -M main
+
+============================================================
+STEP 18 — ADD GITHUB REMOTE
+============================================================
+
+Use your own GitHub username and repository.
+
+Run:
+
+git remote add origin1 https://github.com/YOURUSERNAME/YOURREPOSITORY.git
+Example:
+
+git remote add origin1 https://github.com/sudeep123/LMSWEBP.git
+
+Do NOT copy the example username. Use your own.
+
+============================================================
+STEP 19 — PUSH TO GITHUB
+============================================================
+
+Run:
+
+git push -u origin1 main
+
+If authentication is requested, complete GitHub authentication.
+
+Then open your GitHub repository and refresh.
+
+Check that your project files are present.
+
+Useful command:
+
+git remote -v
+
+============================================================
+PART 3 — GIT SHORT QUESTIONS (SQBs)
+============================================================
+
+The lab lists:
+- branch
+- merge
+- revert
+- stash
+- restore
+- merge conflict
+- .gitignore
+- clone
+
+------------------------------------------------------------
+SQB 1 — CREATE A BRANCH
+------------------------------------------------------------
+Create and switch to a branch:
+
+git checkout -b feature
+
+Check:
+
+git branch
+
+You should see:
+
+  main
+* feature
+
+------------------------------------------------------------
+SQB 2 — ADD A NEW FEATURE
+------------------------------------------------------------
+
+Create/switch to feature branch:
+
+git checkout -b feature
+Make the required changes.
+
+Check:
+
+git status
+
+Add:
+
+git add .
+
+Commit:
+
+git commit -m "Added new feature"
+
+------------------------------------------------------------
+SQB 3 — MERGE
+------------------------------------------------------------
+
+Switch to main:
+
+git checkout main
+
+Merge feature:
+
+git merge feature
+
+Check:
+
+git status
+
+------------------------------------------------------------
+SQB 4 — REVERT
+------------------------------------------------------------
+
+Check commit history:
+
+git log --oneline
+
+Find the required commit ID.
+
+Run:
+git revert COMMIT_ID
+
+Check:
+
+git log --oneline
+
+IMPORTANT:
+git revert creates a new commit that reverses the selected commit.
+
+------------------------------------------------------------
+SQB 5 — STASH
+------------------------------------------------------------
+
+Check changes:
+
+git status
+
+Save uncommitted changes temporarily:
+
+git stash
+Check stashes:
+
+git stash list
+
+Restore the latest stash:
+
+git stash pop
+
+Check:
+
+git status
+
+------------------------------------------------------------
+SQB 6 — RESTORE
+------------------------------------------------------------
+
+If you changed a file and want to discard its uncommitted changes:
+
+git status
+
+git restore filename
+
+Example:
+
+git restore index.html
+
+Then:
+
+git status
+
+CAUTION:
+git restore can discard uncommitted changes.
+
+------------------------------------------------------------
+SQB 7 — .gitignore
+------------------------------------------------------------
+
+Create a file named exactly:
+
+.gitignore
+
+Example contents:
+
+target/
+*.log
+
+Save it.
+
+Then:
+
+git add .gitignore
+
+git commit -m "Added gitignore"
+
+IMPORTANT:
+If a file/folder is already tracked by Git, simply adding it to .gitignore does not automatically remove it from tracking.
+
+------------------------------------------------------------
+SQB 8 — MERGE CONFLICT
+------------------------------------------------------------
+
+If two branches modify the same part of a file:
+git checkout main
+
+git merge feature
+
+Git may show:
+
+CONFLICT
+
+Open the conflicted file.
+
+You may see:
+
+<<<<<<< HEAD
+content from main
+=======
+content from feature
+>>>>>>> feature
+
+Decide which content should remain.
+
+Delete the conflict markers:
+
+<<<<<<<
+=======
+>>>>>>>
+
+Save the file.
+
+Then:
+
+git add .
+
+git commit -m "Resolved merge conflict"
+
+Check:
+
+git status
+
+------------------------------------------------------------
+SQB 9 — CLONE
+------------------------------------------------------------
+Run:
+
+git clone https://github.com/USERNAME/REPOSITORY.git
+
+Example:
+
+git clone https://github.com/abc/LMSWEBP.git
+
+Then:
+
+cd LMSWEBP
+
+Check:
+
+ls
+
+============================================================
+PART 4 — DOCKER
+============================================================
+
+STEP 20 — OPEN DOCKER DESKTOP
+============================================================
+
+Windows:
+
+Start
+  → Docker Desktop
+
+Open Docker Desktop.
+
+Wait until Docker is running.
+
+============================================================
+STEP 21 — OPEN TERMINAL AT PROJECT
+============================================================
+
+Open the project terminal again.
+
+The current directory should contain:
+
+pom.xml
+target/
+
+Later it must also contain:
+
+Dockerfile
+
+============================================================
+STEP 22 — CHECK DOCKER CONTAINERS
+============================================================
+
+Run:
+
+docker ps -a
+
+This displays all containers, including stopped containers.
+
+============================================================
+STEP 23 — CHECK DOCKER IMAGES
+============================================================
+
+Run:
+docker image ls
+
+This displays local Docker images.
+
+============================================================
+STEP 24 — LOGIN TO DOCKER HUB
+============================================================
+
+Run:
+
+docker login
+
+Enter the required Docker Hub credentials.
+
+Successful login normally shows:
+
+Login Succeeded
+
+============================================================
+PART 5 — CREATE DOCKERFILE
+============================================================
+
+STEP 25 — OPEN VS CODE
+============================================================
+
+From the project terminal run:
+
+code .
+
+This opens the current project in VS Code.
+
+============================================================
+STEP 26 — CREATE Dockerfile
+============================================================
+
+In VS Code:
+
+Explorer
+  → New File
+
+Name the file exactly:
+Dockerfile
+
+NOT:
+
+Dockerfile.txt
+
+============================================================
+STEP 27 — WRITE THE DOCKERFILE
+============================================================
+
+For the WAR/Tomcat example in the lab:
+
+FROM tomcat:9.0
+COPY target/*.war /usr/local/tomcat/webapps/ROOT.war
+EXPOSE 7089
+CMD ["catalina.sh","run"]
+
+Save with:
+
+Ctrl + S
+------------------------------------------------------------
+DOCKERFILE EXPLANATION
+------------------------------------------------------------
+
+FROM tomcat:9.0
+Uses Tomcat 9 as the base image.
+
+COPY target/*.war /usr/local/tomcat/webapps/ROOT.war
+Copies the Maven-generated WAR from target/ into Tomcat's webapps directory.
+
+ROOT.war is deployed as the root web application.
+
+EXPOSE 7089
+This does NOT actually change Tomcat's listening port.
+
+Tomcat normally listens on port 8080.
+
+CMD ["catalina.sh","run"]
+Starts Tomcat in the container.
+
+============================================================
+PART 6 — BUILD DOCKER IMAGE
+============================================================
+
+STEP 28 — BUILD IMAGE
+============================================================
+
+Make sure you are in the project directory containing:
+
+Dockerfile
+target/
+
+Run:
+
+docker build -t lmsimage .
+
+IMPORTANT:
+The final dot (.) means the current directory is the Docker build context.
+
+Wait for the build to finish.
+
+============================================================
+STEP 29 — CHECK IMAGE
+============================================================
+
+Run:
+
+docker image ls
+
+You should see:
+
+lmsimage
+
+============================================================
+PART 7 — RUN DOCKER CONTAINER
+============================================================
+
+STEP 30 — RUN IMAGE
+============================================================
+
+Run:
+
+docker run -d -p 7089:8080 --name lmcontainer lmsimage
+
+Meaning:
+
+-d
+Runs in detached/background mode.
+
+-p 7089:8080
+Maps:
+your computer port 7089
+        ↓
+container port 8080
+
+--name lmcontainer
+Names the container lmcontainer.
+
+lmsimage
+Is the image used to create the container.
+
+============================================================
+STEP 31 — CHECK CONTAINER
+============================================================
+
+Run:
+
+docker ps
+
+If you want all containers:
+
+docker ps -a
+
+If the container stopped, check:
+
+docker logs lmcontainer
+
+============================================================
+STEP 32 — OPEN APPLICATION
+============================================================
+
+Open Chrome/Edge.
+
+Enter:
+http://localhost:7089/
+
+This should open the application if the Maven WAR and Tomcat setup are correct.
+
+============================================================
+PART 8 — PUSH DOCKER IMAGE TO DOCKER HUB
+============================================================
+
+STEP 33 — TAG IMAGE
+============================================================
+
+Replace YOURUSERNAME with your Docker Hub username.
+
+Run:
+
+docker tag lmsimage YOURUSERNAME/lmsimage:latest
+
+Example:
+
+docker tag lmsimage sudeep123/lmsimage:latest
+============================================================
+STEP 34 — PUSH IMAGE
+============================================================
+
+Run:
+
+docker push YOURUSERNAME/lmsimage:latest
+
+Example:
+
+docker push sudeep123/lmsimage:latest
+
+============================================================
+STEP 35 — CHECK DOCKER HUB
+============================================================
+
+Open Docker Hub in your browser.
+
+Open your repositories.
+
+You should see:
+
+lmsimage
+
+============================================================
+PART 9 — DOCKER SHORT QUESTIONS (SQBs)
+============================================================
+
+------------------------------------------------------------
+SQB 1 — CHECK ALL CONTAINERS
+------------------------------------------------------------
+
+docker ps -a
+
+------------------------------------------------------------
+SQB 2 — CHECK RUNNING CONTAINERS
+------------------------------------------------------------
+
+docker ps
+
+------------------------------------------------------------
+SQB 3 — CHECK IMAGES
+------------------------------------------------------------
+
+docker image ls
+
+------------------------------------------------------------
+SQB 4 — PULL AN IMAGE
+------------------------------------------------------------
+
+Example:
+
+docker pull ubuntu
+
+Then check:
+
+docker image ls
+
+------------------------------------------------------------
+SQB 5 — RUN AN IMAGE
+------------------------------------------------------------
+
+Example:
+
+docker run ubuntu
+
+------------------------------------------------------------
+SQB 6 — RUN IN INTERACTIVE MODE
+------------------------------------------------------------
+
+Run:
+
+docker run -it ubuntu bash
+
+Now you are inside the Ubuntu container.
+
+Try:
+
+ls
+
+pwd
+
+To exit:
+exit
+
+------------------------------------------------------------
+SQB 7 — STOP CONTAINER
+------------------------------------------------------------
+
+First:
+
+docker ps
+
+Find the container ID.
+
+Then:
+
+docker stop CONTAINER_ID
+
+Example:
+
+docker stop 96724fc65bd8
+
+You can also use the name:
+
+docker stop lmcontainer
+
+------------------------------------------------------------
+SQB 8 — START A STOPPED CONTAINER
+------------------------------------------------------------
+
+Run:
+
+docker start CONTAINER_ID
+
+or:
+
+docker start lmcontainer
+
+Check:
+
+docker ps
+
+------------------------------------------------------------
+SQB 9 — REMOVE CONTAINER
+------------------------------------------------------------
+
+If it is running, stop it first:
+
+docker stop lmcontainer
+
+Then:
+
+docker rm lmcontainer
+
+You can also use the container ID.
+
+------------------------------------------------------------
+SQB 10 — BUILD IMAGE
+------------------------------------------------------------
+
+If Dockerfile exists:
+
+docker build -t lmsimage .
+
+Then:
+
+docker image ls
+
+------------------------------------------------------------
+SQB 11 — RUN ON A GIVEN PORT
+------------------------------------------------------------
+
+General format:
+
+docker run -d -p HOST_PORT:CONTAINER_PORT --name CONTAINER_NAME IMAGE_NAME
+
+Example from the lab:
+
+docker run -d -p 7089:8080 --name lmcontainer lmsimage
+
+If examiner gives host port 9098 and container port 8080:
+
+docker run -d -p 9098:8080 --name lmcontainer lmsimage
+
+Then open:
+http://localhost:9098/
+
+============================================================
+FINAL EXAM FLOW TO MEMORIZE
+============================================================
+
+ECLIPSE
+  ↓
+File → Import → Git
+  ↓
+Projects from Git (with smart import)
+  ↓
+Clone URI
+  ↓
+Enter GitHub URL
+  ↓
+Select main
+  ↓
+Finish
+  ↓
+Check/fix pom.xml
+  ↓
+Maven → Update Project
+  ↓
+Maven build → clean package
+  ↓
+Check target/*.war or target/*.jar
+
+GIT BASH
+  ↓
+git init
+  ↓
+git config --global user.name "Your Name"
+  ↓
+git config --global user.email "your@email.com"
+  ↓
+git add .
+  ↓
+git commit -m "first commit"
+  ↓
+Create GitHub repository
+  ↓
+git branch -M main
+  ↓
+git remote add origin1 GITHUB_URL
+  ↓
+git push -u origin1 main
+
+GIT SQBs
+  ↓
+branch
+  ↓
+feature
+  ↓
+merge
+  ↓
+revert
+  ↓
+stash
+  ↓
+restore
+  ↓
+.gitignore
+  ↓
+merge conflict
+  ↓
+clone
+
+DOCKER DESKTOP
+  ↓
+docker login
+  ↓
+docker ps -a
+  ↓
+docker image ls
+  ↓
+code .
+  ↓
+Create Dockerfile
+  ↓
+docker build -t lmsimage .
+  ↓
+docker run -d -p 7089:8080 --name lmcontainer lmsimage
+  ↓
+http://localhost:7089/
+  ↓
+docker tag lmsimage YOURUSERNAME/lmsimage:latest
+  ↓
+docker push YOURUSERNAME/lmsimage:latest
+
+============================================================
+IMPORTANT EXAM POINTS
+============================================================
+
+1. Git commands must be executed from the project directory.
+
+2. Before docker build, Maven must have generated the WAR/JAR in target/.
+
+3. Dockerfile must be named exactly:
+   Dockerfile
+
+4. For the Tomcat Dockerfile:
+   Tomcat normally listens on 8080.
+
+5. Port mapping:
+   -p HOST_PORT:CONTAINER_PORT
+
+6. Example:
+   -p 7089:8080
+
+   means:
+   localhost:7089 → container:8080
+
+7. docker ps
+   Shows running containers.
+
+8. docker ps -a
+   Shows all containers.
+
+9. docker image ls
+   Shows local images.
+
+10. git status
+    Shows current Git working-tree status.
+
+11. git branch
+    Shows branches.
+
+12. git log --oneline
+    Shows short commit history.
+
+13. git remote -v
+    Shows configured remotes.
+
+14. git stash
+    Temporarily stores uncommitted changes.
+
+15. git stash pop
+    Restores the latest stash.
+
+16. git restore filename
+    Discards uncommitted changes to that file.
+
+17. git revert COMMIT_ID
+    Creates a new commit that reverses an earlier commit.
+
+18. During a merge conflict:
+    Resolve the file → remove conflict markers → git add . → git commit.
+
+============================================================
+END
+============================================================
